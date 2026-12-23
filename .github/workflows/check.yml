@@ -14,4 +14,4 @@ concurrency:
 
 jobs:
   android:
-    uses: clintmod/mobile-workflows/.github/workflows/android-check.yml@805cad5453cb3a32f451eb3e4a5314a825ac0e80 # testing
+    uses: clintmod/mobile-workflows/.github/workflows/android-check.yml@7a961fa78e382e1d405c9ac95065168bc9270abe # testing
