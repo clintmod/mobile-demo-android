@@ -1,0 +1,28 @@
+# mobile-demo-android
+
+A tiny native Android app that ships through the same pipelines as [the Flutter one](https://github.com/clintmod/mobile-demo-app). They're in [mobile-workflows](https://github.com/clintmod/mobile-workflows).
+
+Only the pull request check is different for a native app. The release is the same workflow: one build number, sign, prove where it came from, scan, approve, upload.
+
+| File | When it runs |
+|---|---|
+| [check.yml](.github/workflows/check.yml) | Every pull request, and again on `main` after the merge |
+| [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.0` |
+
+What this app keeps for itself: `Appfile`, its ID, and the lines in [build.gradle.kts](app/build.gradle.kts) that read the version and the signing key. Its [Fastfile](fastlane/Fastfile) is two lines.
+
+## Trying it
+
+```sh
+mise install
+mise run setup
+mise run check
+```
+
+Every library is pinned, with a checksum. After an update to Gradle or the Android plugin, run `mise run checksums`, or the build will refuse the new files.
+
+## Releasing
+
+`mise run release v1.0.0` tags `main`, and the tag starts the release. The tag is the version, so there's no file to raise first.
+
+**It stops after the scan.** This app has no Play listing, so nothing is uploaded. The Flutter app shows the rest of the way, to TestFlight.
