@@ -1,4 +1,4 @@
 source "https://rubygems.org"
 
 # The shared lanes, which also bring in Fastlane. Use the same version as in .github/workflows.
-gem "mobile_lanes", git: "https://github.com/clintmod/mobile-workflows", ref: "7a961fa78e382e1d405c9ac95065168bc9270abe"
+gem "mobile_lanes", git: "https://github.com/clintmod/mobile-workflows", ref: "2cf8cea1a7a5fb0c51fba7ca2f94dadef3b8f414"
