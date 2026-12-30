@@ -1,0 +1,32 @@
+# Builds, signs and scans this app,
+# with a version of the shared pipelines that isn't merged yet. `mise run test-release` in
+# mobile-workflows moves the candidate branch to that version and starts this. A real release still
+# needs a version tag, and an approval.
+name: Test the pipelines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-pipelines
+  cancel-in-progress: false # never stop an upload halfway
+
+jobs:
+  android:
+    uses: clintmod/mobile-workflows/.github/workflows/android-release.yml@candidate
+    permissions:
+      contents: write # the workflow asks for it, but only a tag gets a GitHub Release
+      id-token: write
+      attestations: write
+    with:
+      test-release: true
+      upload: false # this app has no Play listing
+    # These live in the "pipeline-test" environment, which nobody has to approve.
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
