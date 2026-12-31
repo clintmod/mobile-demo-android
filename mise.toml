@@ -2,7 +2,7 @@
 
 [tools]
 ruby = "3.4.13" # CI reads this line too
-java = "temurin-17.0.21+9" # same as CI
+java = "temurin-17.0.21+9" # CI reads this line too
 
 [tasks.setup]
 description = "Install the gems"
