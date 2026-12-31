@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Records the checksum of every Android library and build plugin. Gradle then refuses any
-# file that doesn't match. Run it after changing a Gradle or Android version, and
+# file that doesn't match. Run it after changing the version of Gradle or a library, and
 # check the diff: only what you updated should change.
 set -euo pipefail
 cd "$(dirname "$0")/.."

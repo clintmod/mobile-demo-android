@@ -13,7 +13,7 @@ description = "Run what a pull request runs, minus the security scans"
 run = "bundle exec fastlane android test" # lint, unit tests and a debug build
 
 [tasks.checksums]
-description = "Record the checksum of every library, after a Gradle or Android update"
+description = "Record the checksum of every library, after updating Gradle or a library"
 run = "scripts/checksums.sh"
 
 [tasks.release]

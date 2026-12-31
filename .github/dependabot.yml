@@ -9,3 +9,6 @@ updates:
   - package-ecosystem: gradle
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Robolectric's copy of Android. Its version has to match Robolectric's, so change them together.
+      - dependency-name: org.robolectric:android-all-instrumented
