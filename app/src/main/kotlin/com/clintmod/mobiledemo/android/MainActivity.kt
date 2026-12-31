@@ -8,10 +8,10 @@ import android.widget.TextView
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val info = BuildInfo(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE, BuildConfig.GIT_SHA)
+        val app = application as DemoApp
         setContentView(
             TextView(this).apply {
-                text = info.toString()
+                text = app.build.toString()
                 textSize = 20f
                 gravity = Gravity.CENTER
             }

@@ -20,7 +20,14 @@ mise run setup
 mise run check
 ```
 
-Every library is pinned, with a checksum. After an update to Gradle or the Android plugin, run `mise run checksums`, or the build will refuse the new files.
+The tests run on a laptop or in CI, without a phone or an emulator:
+
+- [BuildInfoTest](app/src/test/kotlin/com/clintmod/mobiledemo/android/BuildInfoTest.kt) checks the text for good and bad build numbers.
+- [MainActivityTest](app/src/test/kotlin/com/clintmod/mobiledemo/android/MainActivityTest.kt) opens the real screen with [Robolectric](https://robolectric.org) and reads it. It runs on Android 15, the newest that Robolectric supports on Java 17.
+
+The app uses one library, [Timber](https://github.com/JakeWharton/timber). When the app starts, it logs which build it is, so a bug report's log says so too.
+
+Every library is pinned, with a checksum. After updating a library, Gradle or the Android plugin, run `mise run checksums`, or the build will refuse the new files. Dependabot doesn't do that part, so its pull requests for libraries fail until someone does.
 
 ## Releasing
 
